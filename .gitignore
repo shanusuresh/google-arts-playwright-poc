@@ -1,7 +1,18 @@
+# Dependencies
 node_modules/
+
+# Playwright reports
 playwright-report/
 test-results/
+
+# BrowserStack logs
+local.log
+log/
+
+# Credentials
 .env
 .env.*
 !.env.example
+
+# macOS
 .DS_Store
