@@ -11,8 +11,7 @@ platforms:
 browserstackLocal: true
 buildName: google-arts-poc
 projectName: google-arts-playwright-poc
-CUSTOM_TAG_1: "You can set a custom Build Tag here"
-# Use CUSTOM_TAG_<N> and set more build tags as you need.
+CUSTOM_TAG_1: "nightly-poc"
 debug: true
 consoleLogs: info
 selfHeal: false
