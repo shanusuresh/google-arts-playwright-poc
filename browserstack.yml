@@ -4,10 +4,13 @@ platforms:
     osVersion: 10
     browserName: Chrome
     browserVersion: 120.0
-  # - deviceName: Google Pixel 9
-  #   osVersion: 17.0
-  #   browserName: chrome
-  #   deviceOrientation: portrait
+  - os: Windows
+    osVersion: "11"
+    browserName: playwright-firefox
+  - deviceName: Google Pixel 9
+    osVersion: 17.0
+    browserName: chrome
+    deviceOrientation: portrait
 browserstackLocal: true
 buildName: google-arts-poc
 projectName: google-arts-playwright-poc
