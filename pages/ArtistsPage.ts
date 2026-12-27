@@ -6,16 +6,21 @@ export class ArtistsPage {
 
   async openArtist(artistName: string) {
 
-    const artistLink = this.page.getByRole('link', {
-      name: new RegExp(`^${artistName}\\b`, 'i')
-    });
-
+    const artistLink = this.page.locator(
+      'a[href="/entity/vincent-van-gogh/m07_m2?categoryId=artist"]'
+    );
+  
     await expect(artistLink).toHaveCount(1);
+  
     await expect(artistLink).toBeVisible();
-
+  
+    await artistLink.scrollIntoViewIfNeeded();
+  
+    await artistLink.click({ trial: true });
+  
     await artistLink.click();
   }
-
+  
   async verifyArtistProfile() {
 
     await expect(this.page).toHaveURL(

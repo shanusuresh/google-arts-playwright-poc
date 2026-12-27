@@ -3,28 +3,35 @@ import { test, expect } from '@playwright/test';
 import { HomePage } from '../../pages/HomePage';
 import { ArtistsPage } from '../../pages/ArtistsPage';
 import { navigateToArtists } from '../../helpers/navigation';
+import { getNavigationMode } from '../../helpers/navigationMode';
 
 test('TC05 - Navigate to Artists and open artist profile',
-  async ({ page, isMobile }) => {
+  async ({ page, isMobile }, testInfo) => {
 
     const homePage = new HomePage(page);
     const artistsPage = new ArtistsPage(page);
 
-    // Open homepage
     await homePage.open();
 
-    // Navigate to Artists category
-    await navigateToArtists(page, isMobile);
+    const mode = getNavigationMode(
+      isMobile,
+      testInfo.project.name
+    );
 
-    // Verify category
+    console.log({
+      project: testInfo.project.name,
+      isMobile,
+      navigationMode: mode
+    });
+
+    await navigateToArtists(page, mode);
+
     await expect(page).toHaveURL(
       /\/category\/artist(?:[/?#]|$)/
     );
 
-    // Select Vincent van Gogh
     await artistsPage.openArtist('Vincent van Gogh');
 
-    // Verify artist profile
     await artistsPage.verifyArtistProfile();
 
   }

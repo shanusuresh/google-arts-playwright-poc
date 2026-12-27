@@ -2,28 +2,34 @@ import { test, expect } from '@playwright/test';
 
 import { HomePage } from '../../pages/HomePage';
 import { navigateToExplore } from '../../helpers/navigation';
+import { getNavigationMode } from '../../helpers/navigationMode';
 
-test('TC02 - Navigate to Explore / Discover', async ({
-  page,
-  isMobile
-}) => {
+test('TC02 - Navigate to Explore / Discover',
+  async ({ page, isMobile }, testInfo) => {
 
-  // Initialise homepage
-  const homePage = new HomePage(page);
+    const homePage = new HomePage(page);
 
-  // Open homepage
-  await homePage.open();
+    await homePage.open();
 
-  // Reuse existing navigation helper
-  await navigateToExplore(page, isMobile);
+    const mode = getNavigationMode(
+      isMobile,
+      testInfo.project.name
+    );
 
-  // Verify correct destination
-  const expectedPath = isMobile
-    ? '/discover'
-    : '/explore';
+    console.log({
+      project: testInfo.project.name,
+      isMobile,
+      navigationMode: mode
+    });
 
-  await expect(page).toHaveURL(url =>
-    url.pathname === expectedPath
-  );
+    await navigateToExplore(page, mode);
 
-});
+    const expectedPath =
+      mode === 'mobile' ? '/discover' : '/explore';
+
+    await expect(page).toHaveURL(url =>
+      url.pathname === expectedPath
+    );
+
+  }
+);
